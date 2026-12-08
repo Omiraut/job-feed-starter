@@ -1,0 +1,6 @@
+- City aliases were matched case-sensitively. I made lookup case-insensitive and kept the existing aliases.
+- Experience ranges used the upper bound. I switched to the lower bound so eligible fresher jobs appear in the feed.
+- Duplicate jobs survived case differences and URL tracking parameters. I fixed those comparisons.
+- I added the backend search and `GET /jobs` with `city` and `q` filters and newest-first JSON results.
+- Verified: `python -m pytest -q` → 5 passed; `GET /jobs?city=Pune&q=analyst` returned a matching job locally.
+- Not verified: whether different city aliases should count as duplicates. I didn’t add a rule to merge them.
